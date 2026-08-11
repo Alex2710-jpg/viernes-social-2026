@@ -3,99 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro - Viernes Social</title>
+    <title>Asociación HENM - Viernes Social</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+        
         body { font-family: 'Inter', sans-serif; }
-        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
-        @keyframes fadeIn { 
-            from { opacity: 0; transform: translateY(15px); } 
-            to { opacity: 1; transform: translateY(0); } 
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Animaciones */
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Tema Naval Elegante */
+        .bg-naval {
+            background-color: #0f172a; /* Slate 900 */
+            background-image: radial-gradient(circle at top right, #1e3a8a 0%, #020617 100%);
+            background-attachment: fixed;
+        }
+        
+        /* Efecto de cristal para las tarjetas */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            color: #451a03;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #fcd34d 0%, #b45309 100%);
+            transform: translateY(-1px);
         }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen text-slate-800">
+<body class="bg-naval min-h-screen text-slate-800">
 
-    <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-center gap-2">
-            <i class="ph-fill ph-confetti text-3xl text-amber-400"></i>
-            <h1 class="text-2xl font-bold tracking-tight">Viernes Social</h1>
+    <!-- Cabecera Elegante -->
+    <header class="bg-slate-900/60 backdrop-blur-md border-b border-white/10 sticky top-0 z-30">
+        <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-center gap-3">
+            <i class="ph-fill ph-anchor text-3xl text-amber-400 drop-shadow-md"></i>
+            <div class="text-center">
+                <h1 class="text-lg font-bold tracking-widest uppercase text-amber-400">Asociación H.E.N.M.</h1>
+                <p class="text-[10px] text-slate-300 tracking-[0.2em] uppercase">Viernes Social</p>
+            </div>
         </div>
     </header>
 
     <main class="max-w-md mx-auto px-4 py-8">
         
-        <section id="view-register" class="animate-fade-in">
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
-                <div class="bg-indigo-50 p-6 text-center border-b border-indigo-100">
-                    <h2 class="text-xl font-bold text-indigo-900">¡Asegura tu lugar!</h2>
-                    <p class="text-sm text-indigo-600 mt-1">Obtén tu boleto digital y número de rifa.</p>
+        <!-- PANTALLA 1: INICIO -->
+        <section id="view-home" class="animate-slide-up space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-serif font-bold text-white mb-2">Bienvenido</h2>
+                <p class="text-sm text-slate-300">Por favor, selecciona tu tipo de invitación para continuar.</p>
+            </div>
+
+            <!-- Botón para Oficiales -->
+            <button onclick="window.showView('view-oficiales')" class="w-full group text-left">
+                <div class="glass-panel rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] border-l-4 border-l-amber-500 relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                        <i class="ph-fill ph-shield-star text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ph-fill ph-shield-star text-amber-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Oficiales Núcleo</h3>
+                            <p class="text-sm text-slate-500 mt-1">Reunión de la Asociación</p>
+                        </div>
+                        <i class="ph-bold ph-caret-right ml-auto text-slate-400"></i>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Botón para Público General -->
+            <button onclick="window.showView('view-publico')" class="w-full group text-left mt-4">
+                <div class="glass-panel rounded-2xl p-6 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] border-l-4 border-l-blue-500 relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 opacity-10 group-hover:scale-110 transition-transform duration-500">
+                        <i class="ph-fill ph-martini text-9xl"></i>
+                    </div>
+                    <div class="relative z-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ph-fill ph-confetti text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Público General</h3>
+                            <p class="text-sm text-slate-500 mt-1">Menú y Registro al Evento</p>
+                        </div>
+                        <i class="ph-bold ph-caret-right ml-auto text-slate-400"></i>
+                    </div>
+                </div>
+            </button>
+        </section>
+
+        <!-- PANTALLA 2A: INVITACIÓN OFICIALES -->
+        <section id="view-oficiales" class="hidden animate-fade-in">
+            <button onclick="window.showView('view-home')" class="mb-4 text-amber-400 text-sm font-medium flex items-center gap-2 hover:text-amber-300 transition-colors">
+                <i class="ph-bold ph-arrow-left"></i> Volver al inicio
+            </button>
+            
+            <div class="glass-panel rounded-2xl p-8 text-center relative">
+                <i class="ph-fill ph-anchor text-5xl text-slate-300 absolute top-4 right-4 opacity-30"></i>
+                
+                <h2 class="text-2xl font-serif font-bold text-slate-900 mb-6 border-b border-slate-200 pb-4">Reunión de Asociación</h2>
+                
+                <div class="space-y-4 text-slate-600 text-sm leading-relaxed mb-8">
+                    <p>Se hace una cordial invitación a todos los Oficiales Núcleo a participar en la próxima reunión de la Asociación de la Heroica Escuela Naval Militar.</p>
+                    <p>Su presencia es de suma importancia para tratar asuntos de interés general y fortalecer nuestros lazos de camaradería.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-8 text-left">
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2">Detalles del Evento</h4>
+                    <p class="text-sm text-slate-600 flex items-center gap-2 mb-1"><i class="ph ph-calendar-blank text-amber-600 text-lg"></i> Fecha por confirmar</p>
+                    <p class="text-sm text-slate-600 flex items-center gap-2"><i class="ph ph-map-pin text-amber-600 text-lg"></i> Sede de la Asociación</p>
+                </div>
+
+                <button onclick="window.showView('view-register')" class="w-full btn-gold font-bold py-3 px-4 rounded-xl transition-all flex justify-center items-center gap-2">
+                    <i class="ph-bold ph-check-square-offset text-lg"></i> Confirmar Asistencia
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 2B: INVITACIÓN PÚBLICO Y MENÚ -->
+        <section id="view-publico" class="hidden animate-fade-in">
+            <button onclick="window.showView('view-home')" class="mb-4 text-amber-400 text-sm font-medium flex items-center gap-2 hover:text-amber-300 transition-colors">
+                <i class="ph-bold ph-arrow-left"></i> Volver al inicio
+            </button>
+            
+            <div class="glass-panel rounded-2xl p-6">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-serif font-bold text-slate-900 mb-2">¡Viernes Social!</h2>
+                    <p class="text-slate-500 text-sm">Acompáñanos a disfrutar de una excelente tarde con comida, bebidas y gran ambiente.</p>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- AQUI VA LA IMAGEN DEL MENU                 -->
+                <!-- Cambia el enlace 'src' por tu imagen real  -->
+                <!-- ========================================== -->
+                <div class="mb-6 rounded-xl overflow-hidden border-4 border-slate-100 shadow-md relative">
+                    <div class="absolute top-2 right-2 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider z-10">
+                        Menú del Día
+                    </div>
+                    <!-- REEMPLAZA EL ENLACE DE ABAJO -->
+                    <img src="https://placehold.co/800x1000/0f172a/fbbf24?text=IMAGEN+DEL+MENU%5Cn%5Cn(Pega+tu+enlace+aqui)" 
+                         alt="Menú del evento" 
+                         class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <!-- ========================================== -->
+
+                <div class="bg-blue-50 text-blue-800 rounded-xl p-4 text-sm mb-6 border border-blue-100">
+                    <p class="font-bold flex items-center gap-2 mb-1">
+                        <i class="ph-fill ph-ticket text-xl"></i> Costo: $200.00 MXN
+                    </p>
+                    <p class="text-blue-600 text-xs">Tu boleto incluye acceso, alimentos y un número participante para nuestra gran rifa.</p>
+                </div>
+
+                <button onclick="window.showView('view-register')" class="w-full btn-gold font-bold py-3 px-4 rounded-xl transition-all flex justify-center items-center gap-2">
+                    <i class="ph-bold ph-shopping-cart text-lg"></i> Adquirir Boleto
+                </button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 3: FORMULARIO DE REGISTRO (Común para ambos) -->
+        <section id="view-register" class="hidden animate-fade-in">
+            <button onclick="window.showView('view-home')" class="mb-4 text-amber-400 text-sm font-medium flex items-center gap-2 hover:text-amber-300 transition-colors">
+                <i class="ph-bold ph-x"></i> Cancelar registro
+            </button>
+
+            <div class="glass-panel rounded-2xl shadow-xl overflow-hidden">
+                <div class="bg-slate-900 p-6 text-center border-b border-amber-500/30">
+                    <h2 class="text-xl font-bold text-white">Registro Oficial</h2>
+                    <p class="text-sm text-slate-400 mt-1">Completa tus datos para obtener tu pase.</p>
                 </div>
                 
                 <form id="registration-form" class="p-6 space-y-5" onsubmit="window.handleRegistration(event)">
                     
+                    <!-- Paso 1: Datos -->
                     <div id="step-1" class="space-y-5">
                         <div>
-                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Nombre y Apellido</label>
+                            <label for="name" class="block text-sm font-bold text-slate-700 mb-1">Grado, Nombre y Apellido</label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="ph ph-user text-slate-400 text-lg"></i>
                                 </div>
-                                <input type="text" id="name" required placeholder="Ej. Carlos Mendoza" 
-                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                                <input type="text" id="name" required placeholder="Ej. Tte. Carlos Mendoza" 
+                                    class="pl-10 w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all">
                             </div>
                         </div>
 
                         <div>
-                            <label for="contact" class="block text-sm font-medium text-slate-700 mb-1">WhatsApp o Correo</label>
+                            <label for="contact" class="block text-sm font-bold text-slate-700 mb-1">Número de WhatsApp</label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                    <i class="ph ph-device-mobile text-slate-400 text-lg"></i>
+                                    <i class="ph ph-whatsapp-logo text-slate-400 text-lg"></i>
                                 </div>
-                                <input type="text" id="contact" required placeholder="Para enviarte detalles..." 
-                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                                <input type="tel" id="contact" required placeholder="10 dígitos" 
+                                    class="pl-10 w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all">
                             </div>
                         </div>
 
-                        <button type="button" onclick="window.goToPayment()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all flex justify-center items-center gap-2">
-                            Siguiente: Datos de Pago
+                        <button type="button" onclick="window.goToPayment()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 px-4 rounded-xl shadow-md transition-all flex justify-center items-center gap-2">
+                            Siguiente Paso
                             <i class="ph-bold ph-arrow-right"></i>
                         </button>
                     </div>
 
-                    <div id="step-2" class="hidden space-y-5 animate-fade-in">
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-800">
-                            <p class="font-semibold mb-2 text-base text-indigo-900">Transfiere para tu boleto:</p>
-                            <div class="bg-white rounded p-3 border border-slate-200 space-y-2 font-mono text-sm shadow-sm">
-                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Banco:</span> STP</p>
-                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Cuenta/CLABE:</span> <span class="font-bold text-base select-all tracking-wider text-indigo-700">722969020456372299</span></p>
-                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">A nombre de:</span> Viernes Social</p>
-                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Monto:</span> <span class="font-bold text-base text-emerald-600">$200.00 MXN</span></p>
-                            </div>
-                            <p class="text-xs text-slate-500 mt-3 flex items-start gap-1.5 leading-relaxed">
-                                <i class="ph-fill ph-info text-indigo-500 text-lg flex-shrink-0"></i>
-                                Realiza la transferencia desde tu app bancaria y anota el número de folio/rastreo abajo para liberar tu boleto.
+                    <!-- Paso 2: Pago -->
+                    <div id="step-2" class="hidden space-y-5 animate-slide-up">
+                        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-slate-800">
+                            <p class="font-bold mb-3 text-base text-amber-900 flex items-center gap-2">
+                                <i class="ph-fill ph-bank"></i> Datos de Transferencia:
                             </p>
+                            <div class="bg-white rounded-lg p-4 border border-amber-100 space-y-3 font-mono text-sm shadow-sm">
+                                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                    <span class="text-slate-500 font-sans text-xs uppercase">Banco</span>
+                                    <span class="font-bold text-slate-700">STP</span>
+                                </div>
+                                <div class="flex flex-col border-b border-slate-100 pb-2">
+                                    <span class="text-slate-500 font-sans text-xs uppercase mb-1">Cuenta/CLABE</span>
+                                    <span class="font-bold text-lg text-slate-900 tracking-widest select-all">722969020456372299</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                                    <span class="text-slate-500 font-sans text-xs uppercase">Beneficiario</span>
+                                    <span class="font-semibold text-slate-700 text-right">Viernes Social</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-500 font-sans text-xs uppercase">Monto</span>
+                                    <span class="font-bold text-lg text-emerald-600">$200.00 MXN</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div>
-                            <label for="reference" class="block text-sm font-medium text-slate-700 mb-1">Folio o Rastreo de Transferencia</label>
+                            <label for="reference" class="block text-sm font-bold text-slate-700 mb-1">Folio o Rastreo</label>
                             <div class="relative">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <i class="ph ph-receipt text-slate-400 text-lg"></i>
                                 </div>
-                                <input type="text" id="reference" required placeholder="Ej. 12345678" 
-                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                                <input type="text" id="reference" required placeholder="Ingresa los números de folio" 
+                                    class="pl-10 w-full rounded-xl border border-slate-300 px-4 py-3 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all font-mono">
                             </div>
+                            <p class="text-xs text-slate-500 mt-2"><i class="ph-fill ph-info text-amber-500"></i> Tu boleto no será válido sin un folio real.</p>
                         </div>
 
                         <div class="flex gap-3 pt-2">
-                            <button type="button" onclick="window.goBackToStep1()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-4 rounded-lg transition-colors">
-                                <i class="ph-bold ph-arrow-left"></i> Volver
+                            <button type="button" onclick="window.goBackToStep1()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-3.5 px-4 rounded-xl transition-colors">
+                                <i class="ph-bold ph-arrow-left"></i>
                             </button>
-                            <button type="submit" id="btn-submit" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all flex justify-center items-center gap-2">
+                            <button type="submit" id="btn-submit" class="flex-1 btn-gold font-bold py-3.5 px-4 rounded-xl shadow-md transition-all flex justify-center items-center gap-2">
                                 <i class="ph-bold ph-ticket"></i>
                                 Generar Boleto
                             </button>
@@ -104,53 +274,71 @@
                 </form>
             </div>
             
-            <div id="ticket-result" class="hidden mt-4 bg-white rounded-2xl shadow-xl border-t-4 border-emerald-500 p-6 text-center animate-fade-in">
-                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
-                    <i class="ph-fill ph-check-circle text-emerald-500 text-3xl"></i>
+            <!-- BOLETO GENERADO -->
+            <div id="ticket-result" class="hidden mt-2 glass-panel rounded-2xl shadow-2xl border-t-4 border-amber-500 p-6 text-center animate-slide-up relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-5">
+                    <i class="ph-fill ph-anchor text-9xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-slate-800">¡Boleto Generado!</h3>
-                <p class="text-slate-600 mt-2 text-sm px-4">Tu registro ha sido enviado. El organizador validará tu pago pronto.</p>
                 
-                <div class="mt-6 bg-gradient-to-br from-slate-50 to-indigo-50/30 border border-indigo-100 rounded-xl p-6 relative overflow-hidden shadow-sm">
-                    <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
-                    <div class="absolute -right-4 -top-4 opacity-5">
-                        <i class="ph-fill ph-ticket text-9xl"></i>
-                    </div>
+                <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="ph-fill ph-check-circle text-amber-600 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-serif font-bold text-slate-900">¡Registro Exitoso!</h3>
+                <p class="text-slate-600 mt-1 text-sm px-4">Tu lugar está asegurado. El comité validará tu pago a la brevedad.</p>
+                
+                <div class="mt-6 bg-slate-900 border border-slate-700 rounded-xl p-6 relative overflow-hidden shadow-lg">
+                    <div class="absolute left-0 top-0 bottom-0 w-2 bg-amber-500"></div>
+                    <div class="absolute left-2 top-0 bottom-0 w-1 bg-amber-500/50"></div>
+                    
                     <div class="relative z-10">
-                        <p class="text-xs text-slate-500 uppercase tracking-widest mb-1 font-semibold">Boleto de Rifa</p>
-                        <p id="display-ticket-number" class="text-6xl font-black text-indigo-900 mb-2 drop-shadow-sm">...</p>
-                        <p id="display-ticket-name" class="text-lg font-medium text-slate-700 uppercase tracking-wide">Nombre</p>
+                        <p class="text-[10px] text-amber-400 uppercase tracking-[0.2em] mb-2 font-semibold">Boleto / Número de Rifa</p>
+                        <p id="display-ticket-number" class="text-6xl font-black text-white mb-2 drop-shadow-md">...</p>
+                        <div class="h-px w-16 bg-white/20 mx-auto my-3"></div>
+                        <p id="display-ticket-name" class="text-sm font-medium text-slate-300 uppercase tracking-wider">Nombre</p>
                     </div>
                 </div>
 
-                <div class="mt-6 flex flex-col gap-3">
-                    <button onclick="window.takeScreenshot()" class="bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2 w-full">
-                        <i class="ph-bold ph-camera"></i> Tomar Captura (Guarda tu boleto)
+                <div class="mt-6 flex flex-col gap-3 relative z-10">
+                    <button onclick="window.takeScreenshot()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold py-3 px-4 rounded-xl transition-colors text-sm flex items-center justify-center gap-2 w-full">
+                        <i class="ph-bold ph-camera text-lg"></i> Guardar Captura
                     </button>
-                    <button id="btn-wa-share" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2 w-full">
-                        <i class="ph-bold ph-whatsapp-logo"></i> Enviarme copia por WhatsApp
+                    <button id="btn-wa-share" class="hidden bg-[#25D366] hover:bg-[#128C7E] text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-colors text-sm flex items-center justify-center gap-2 w-full">
+                        <i class="ph-bold ph-whatsapp-logo text-lg"></i> Enviarme comprobante por WhatsApp
                     </button>
-                    <button onclick="window.resetForm()" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm underline mt-2">Registrar a otra persona</button>
+                    <button onclick="window.location.reload()" class="text-slate-500 hover:text-slate-800 font-medium text-xs underline mt-3">Finalizar y volver al inicio</button>
                 </div>
             </div>
         </section>
     </main>
 
-    <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4 animate-fade-in backdrop-blur-sm">
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center transform transition-all">
+    <!-- Modal de Alertas -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/80 flex items-center justify-center z-50 p-4 animate-fade-in backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center transform transition-all border border-slate-200">
             <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="ph-fill ph-warning-circle text-amber-500 text-2xl"></i>
+                <i class="ph-fill ph-warning-circle text-amber-600 text-2xl"></i>
             </div>
-            <h3 id="modal-title" class="text-lg font-bold text-slate-800 mb-2">Aviso</h3>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Aviso</h3>
             <p id="modal-message" class="text-slate-600 mb-6 text-sm">Mensaje de prueba.</p>
-            <button type="button" onclick="window.closeModal()" class="w-full bg-slate-800 text-white px-6 py-2.5 rounded-xl font-medium hover:bg-slate-900 transition-colors shadow-sm">Entendido</button>
+            <button type="button" onclick="window.closeModal()" class="w-full bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-800 transition-colors shadow-md">Entendido</button>
         </div>
     </div>
 
     <script>
-        // ¡AQUÍ ESTÁ TU ENLACE MÁGICO DE GOOGLE APPS SCRIPT!
+        // ENLACE A TU GOOGLE DRIVE
         const scriptURL = 'https://script.google.com/macros/s/AKfycbz8qDdcLrerI61FPeSNS9Tc8XKFYFwXymQEoC1yT3hX6-Q-9etI2HYd5q0slPtFZeJ1jQ/exec';
 
+        // Sistema de Navegación de Vistas
+        window.showView = function(viewId) {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-oficiales').classList.add('hidden');
+            document.getElementById('view-publico').classList.add('hidden');
+            document.getElementById('view-register').classList.add('hidden');
+            
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Funciones del Modal
         window.showModal = function(title, message) {
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-message').textContent = message;
@@ -161,11 +349,12 @@
             document.getElementById('custom-modal').classList.add('hidden');
         }
 
+        // Lógica del Formulario
         window.goToPayment = function() {
             const name = document.getElementById('name').value.trim();
             const contact = document.getElementById('contact').value.trim();
             if (!name || !contact) {
-                window.showModal('Datos Incompletos', 'Por favor ingresa tu nombre y WhatsApp para continuar.');
+                window.showModal('Datos Incompletos', 'Por favor ingresa tu grado/nombre y WhatsApp para continuar al pago.');
                 return;
             }
             document.getElementById('step-1').classList.add('hidden');
@@ -177,6 +366,7 @@
             document.getElementById('step-1').classList.remove('hidden');
         }
 
+        // Enviar a Google Drive
         window.handleRegistration = async function(event) {
             event.preventDefault();
             
@@ -191,17 +381,15 @@
 
             const btn = document.getElementById('btn-submit');
             const originalHTML = btn.innerHTML;
-            btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> Procesando boleto...';
+            btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> Registrando...';
             btn.disabled = true;
 
-            // Preparamos los datos para enviarlos a Google
             const formData = new URLSearchParams();
             formData.append('name', name);
             formData.append('contact', contact);
             formData.append('reference', reference);
 
             try {
-                // Hacemos la petición POST a tu script de Google
                 const response = await fetch(scriptURL, {
                     method: 'POST',
                     body: formData
@@ -210,19 +398,16 @@
                 const result = await response.json();
 
                 if (result.result === 'success') {
-                    // Si todo sale bien, mostramos el boleto
                     document.getElementById('registration-form').classList.add('hidden');
                     document.getElementById('ticket-result').classList.remove('hidden');
                     
-                    // Mostramos el número que nos devolvió Google Sheets
                     const finalTicket = result.ticketNumber;
                     document.getElementById('display-ticket-number').textContent = '#' + finalTicket;
                     document.getElementById('display-ticket-name').textContent = name;
                     
-                    // Configurar botón de WhatsApp
                     const cleanNumber = contact.replace(/\D/g, ''); 
                     if(cleanNumber.length >= 10) {
-                        const waText = `¡Hola! Acabo de registrarme para el Viernes Social.\n\n🎟️ Mi boleto es el #${finalTicket}\n👤 A nombre de: ${name}\n🧾 Folio de pago: ${reference}`;
+                        const waText = `⚓ *H.E.N.M - Viernes Social*\n\n¡Hola! Acabo de registrarme.\n\n🎟️ Mi boleto es el *#${finalTicket}*\n👤 A nombre de: ${name}\n🧾 Folio de pago: ${reference}`;
                         const waUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(waText)}`;
                         
                         const btnWa = document.getElementById('btn-wa-share');
@@ -235,23 +420,15 @@
                 
             } catch (error) {
                 console.error("Error:", error);
-                window.showModal('Ocurrió un problema', 'No se pudo guardar el registro. Por favor verifica tu conexión a internet e intenta de nuevo.');
+                window.showModal('Error de Conexión', 'No se pudo guardar el registro. Verifica tu internet e intenta de nuevo.');
             } finally {
                 btn.innerHTML = originalHTML;
                 btn.disabled = false;
             }
         }
-
-        window.resetForm = function() {
-            document.getElementById('registration-form').reset();
-            document.getElementById('registration-form').classList.remove('hidden');
-            document.getElementById('ticket-result').classList.add('hidden');
-            document.getElementById('step-2').classList.add('hidden');
-            document.getElementById('step-1').classList.remove('hidden');
-        }
         
         window.takeScreenshot = function() {
-            window.showModal('Tip', 'Toma una captura de pantalla a esta ventana usando los botones de tu celular para guardar tu número de boleto.');
+            window.showModal('Guarda tu boleto', 'Toma una captura de pantalla a esta ventana usando los botones de tu celular para no perder tu número de rifa.');
         }
     </script>
 </body>
