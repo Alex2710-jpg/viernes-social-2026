@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Viernes Social</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-center gap-2">
+            <i class="ph-fill ph-confetti text-3xl text-amber-400"></i>
+            <h1 class="text-2xl font-bold tracking-tight">Viernes Social</h1>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-8">
+        
+        <section id="view-register" class="animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+                <div class="bg-indigo-50 p-6 text-center border-b border-indigo-100">
+                    <h2 class="text-xl font-bold text-indigo-900">¡Asegura tu lugar!</h2>
+                    <p class="text-sm text-indigo-600 mt-1">Obtén tu boleto digital y número de rifa.</p>
+                </div>
+                
+                <form id="registration-form" class="p-6 space-y-5" onsubmit="window.handleRegistration(event)">
+                    
+                    <div id="step-1" class="space-y-5">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Nombre y Apellido</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ph ph-user text-slate-400 text-lg"></i>
+                                </div>
+                                <input type="text" id="name" required placeholder="Ej. Carlos Mendoza" 
+                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact" class="block text-sm font-medium text-slate-700 mb-1">WhatsApp o Correo</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ph ph-device-mobile text-slate-400 text-lg"></i>
+                                </div>
+                                <input type="text" id="contact" required placeholder="Para enviarte detalles..." 
+                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="window.goToPayment()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all flex justify-center items-center gap-2">
+                            Siguiente: Datos de Pago
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div id="step-2" class="hidden space-y-5 animate-fade-in">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-800">
+                            <p class="font-semibold mb-2 text-base text-indigo-900">Transfiere para tu boleto:</p>
+                            <div class="bg-white rounded p-3 border border-slate-200 space-y-2 font-mono text-sm shadow-sm">
+                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Banco:</span> STP</p>
+                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Cuenta/CLABE:</span> <span class="font-bold text-base select-all tracking-wider text-indigo-700">722969020456372299</span></p>
+                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">A nombre de:</span> Viernes Social</p>
+                                <p><span class="text-slate-500 font-sans text-xs uppercase block mb-0.5">Monto:</span> <span class="font-bold text-base text-emerald-600">$200.00 MXN</span></p>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-3 flex items-start gap-1.5 leading-relaxed">
+                                <i class="ph-fill ph-info text-indigo-500 text-lg flex-shrink-0"></i>
+                                Realiza la transferencia desde tu app bancaria y anota el número de folio/rastreo abajo para liberar tu boleto.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label for="reference" class="block text-sm font-medium text-slate-700 mb-1">Folio o Rastreo de Transferencia</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="ph ph-receipt text-slate-400 text-lg"></i>
+                                </div>
+                                <input type="text" id="reference" required placeholder="Ej. 12345678" 
+                                    class="pl-10 w-full rounded-lg border border-slate-300 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 pt-2">
+                            <button type="button" onclick="window.goBackToStep1()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-3 px-4 rounded-lg transition-colors">
+                                <i class="ph-bold ph-arrow-left"></i> Volver
+                            </button>
+                            <button type="submit" id="btn-submit" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 px-4 rounded-lg shadow-md hover:shadow-lg transition-all flex justify-center items-center gap-2">
+                                <i class="ph-bold ph-ticket"></i>
+                                Generar Boleto
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="ticket-result" class="hidden mt-4 bg-white rounded-2xl shadow-xl border-t-4 border-emerald-500 p-6 text-center animate-fade-in">
+                <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="ph-fill ph-check-circle text-emerald-500 text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800">¡Boleto Generado!</h3>
+                <p class="text-slate-600 mt-2 text-sm px-4">Tu registro ha sido enviado. El organizador validará tu pago pronto.</p>
+                
+                <div class="mt-6 bg-gradient-to-br from-slate-50 to-indigo-50/30 border border-indigo-100 rounded-xl p-6 relative overflow-hidden shadow-sm">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                    <div class="absolute -right-4 -top-4 opacity-5">
+                        <i class="ph-fill ph-ticket text-9xl"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <p class="text-xs text-slate-500 uppercase tracking-widest mb-1 font-semibold">Boleto de Rifa</p>
+                        <p id="display-ticket-number" class="text-6xl font-black text-indigo-900 mb-2 drop-shadow-sm">...</p>
+                        <p id="display-ticket-name" class="text-lg font-medium text-slate-700 uppercase tracking-wide">Nombre</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-3">
+                    <button onclick="window.takeScreenshot()" class="bg-slate-800 hover:bg-slate-900 text-white font-medium py-2.5 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2 w-full">
+                        <i class="ph-bold ph-camera"></i> Tomar Captura (Guarda tu boleto)
+                    </button>
+                    <button id="btn-wa-share" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2.5 px-4 rounded-lg transition-colors text-sm flex items-center justify-center gap-2 w-full">
+                        <i class="ph-bold ph-whatsapp-logo"></i> Enviarme copia por WhatsApp
+                    </button>
+                    <button onclick="window.resetForm()" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm underline mt-2">Registrar a otra persona</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="custom-modal" class="hidden fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50 p-4 animate-fade-in backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center transform transition-all">
+            <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph-fill ph-warning-circle text-amber-500 text-2xl"></i>
+            </div>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-800 mb-2">Aviso</h3>
+            <p id="modal-message" class="text-slate-600 mb-6 text-sm">Mensaje de prueba.</p>
+            <button type="button" onclick="window.closeModal()" class="w-full bg-slate-800 text-white px-6 py-2.5 rounded-xl font-medium hover:bg-slate-900 transition-colors shadow-sm">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        // ¡AQUÍ ESTÁ TU ENLACE MÁGICO DE GOOGLE APPS SCRIPT!
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbz8qDdcLrerI61FPeSNS9Tc8XKFYFwXymQEoC1yT3hX6-Q-9etI2HYd5q0slPtFZeJ1jQ/exec';
+
+        window.showModal = function(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        window.goToPayment = function() {
+            const name = document.getElementById('name').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+            if (!name || !contact) {
+                window.showModal('Datos Incompletos', 'Por favor ingresa tu nombre y WhatsApp para continuar.');
+                return;
+            }
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+        }
+
+        window.goBackToStep1 = function() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+        }
+
+        window.handleRegistration = async function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+            const reference = document.getElementById('reference').value.trim();
+            
+            if (!name || !contact || !reference) {
+                window.showModal('Error', 'Todos los campos son obligatorios.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> Procesando boleto...';
+            btn.disabled = true;
+
+            // Preparamos los datos para enviarlos a Google
+            const formData = new URLSearchParams();
+            formData.append('name', name);
+            formData.append('contact', contact);
+            formData.append('reference', reference);
+
+            try {
+                // Hacemos la petición POST a tu script de Google
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+
+                if (result.result === 'success') {
+                    // Si todo sale bien, mostramos el boleto
+                    document.getElementById('registration-form').classList.add('hidden');
+                    document.getElementById('ticket-result').classList.remove('hidden');
+                    
+                    // Mostramos el número que nos devolvió Google Sheets
+                    const finalTicket = result.ticketNumber;
+                    document.getElementById('display-ticket-number').textContent = '#' + finalTicket;
+                    document.getElementById('display-ticket-name').textContent = name;
+                    
+                    // Configurar botón de WhatsApp
+                    const cleanNumber = contact.replace(/\D/g, ''); 
+                    if(cleanNumber.length >= 10) {
+                        const waText = `¡Hola! Acabo de registrarme para el Viernes Social.\n\n🎟️ Mi boleto es el #${finalTicket}\n👤 A nombre de: ${name}\n🧾 Folio de pago: ${reference}`;
+                        const waUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(waText)}`;
+                        
+                        const btnWa = document.getElementById('btn-wa-share');
+                        btnWa.onclick = () => window.open(waUrl, '_blank');
+                        btnWa.classList.remove('hidden');
+                    }
+                } else {
+                    throw new Error("Error desde el servidor");
+                }
+                
+            } catch (error) {
+                console.error("Error:", error);
+                window.showModal('Ocurrió un problema', 'No se pudo guardar el registro. Por favor verifica tu conexión a internet e intenta de nuevo.');
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        }
+
+        window.resetForm = function() {
+            document.getElementById('registration-form').reset();
+            document.getElementById('registration-form').classList.remove('hidden');
+            document.getElementById('ticket-result').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+        }
+        
+        window.takeScreenshot = function() {
+            window.showModal('Tip', 'Toma una captura de pantalla a esta ventana usando los botones de tu celular para guardar tu número de boleto.');
+        }
+    </script>
+</body>
+</html>
